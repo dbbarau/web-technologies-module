@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puslapis Bookstore</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Puslapis Bookstore</h1>
+    <nav id="section-nav"></nav>
+  </header>
+
+  <main>
+    <div id="book-list"></div>
+
+    <aside>
+      <div id="message" hidden></div>
+      <h2 id="form-title">Nauja knyga</h2>
+      <form id="book-form" novalidate>
+        <label>Skyrius *
+          <select name="section" required></select>
+        </label>
+        <label>Pavadinimas *
+          <input name="title" required>
+        </label>
+        <label>Kalba *
+          <select name="language" required>
+            <option value="lt">Lietuvių</option>
+            <option value="en">Anglų</option>
+            <option value="de">Vokiečių</option>
+            <option value="fr">Prancūzų</option>
+            <option value="ru">Rusų</option>
+            <option value="pl">Lenkų</option>
+          </select>
+        </label>
+        <label>Žanras *
+          <select name="genre" required>
+            <option value="novel">Romanas</option>
+            <option value="poem">Poema</option>
+            <option value="dystopia">Distopija</option>
+            <option value="folklore">Tautosaka</option>
+            <option value="popular science">Mokslo populiarinimo</option>
+            <option value="history">Istorija</option>
+          </select>
+        </label>
+        <label>Išleidimo metai *
+          <input name="publicationYear" type="number" required>
+        </label>
+        <label>Puslapių skaičius *
+          <input name="pageCount" type="number" required>
+        </label>
+        <label>ISBN
+          <input name="isbn">
+        </label>
+
+        <fieldset>
+          <legend>Kaina</legend>
+          <label>Suma *
+            <input name="price.amount" type="number" step="0.01" required>
+          </label>
+          <label>Valiuta *
+            <select name="price.currency" required>
+              <option value="EUR">EUR</option>
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Asmuo</legend>
+          <label>Vaidmuo *
+            <select name="person.role" required>
+              <option value="author">Autorius</option>
+              <option value="editor">Sudarytojas</option>
+            </select>
+          </label>
+          <label>Vardas *
+            <input name="person.firstName" required>
+          </label>
+          <label>Pavardė *
+            <input name="person.lastName" required>
+          </label>
+          <label>Gimimo data
+            <input name="person.birthDate" type="date">
+          </label>
+        </fieldset>
+
+        <label class="checkbox">
+          <input name="inStock" type="checkbox" checked> Yra sandėlyje
+        </label>
+
+        <button type="submit" id="submit-button">Pridėti</button>
+        <button type="button" id="cancel-button" hidden>Atšaukti</button>
+      </form>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Puslapis Bookstore · Lab 4</p>
+  </footer>
+
+  <div id="spinner" hidden></div>
+</body>
+</html>

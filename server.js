@@ -18,7 +18,7 @@ app.use(express.json());
 
 app.use('/api', bookstoreRouter);
 
-// app.use(express.static('public'));
+app.use(express.static('public'));
 
 app.use('/api', function routeNotFound(req, res) {
   res.status(404).json({ error: 'Route not found' });

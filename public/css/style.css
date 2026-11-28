@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f2f3f5;
+  color: #222;
+}
+
+header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+}
+
+header a {
+  color: #fff;
+  margin-right: 1rem;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.books > article,
+aside {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.books > article h3 {
+  margin: 0 0 0.5rem;
+}
+
+.books > article p {
+  margin: 0.25rem 0;
+}
+
+article[data-in-stock="false"] {
+  opacity: 0.6;
+  border-left: 4px solid #c0392b;
+}
+
+aside {
+  align-self: start;
+}
+
+#book-form label {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+#book-form input,
+#book-form select {
+  display: block;
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+#book-form .checkbox input {
+  display: inline;
+  width: auto;
+}
+
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+
+.field-error {
+  border-color: #c0392b !important;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  background: #2c3e50;
+  color: #fff;
+  cursor: pointer;
+}
+
+#message {
+  padding: 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.success {
+  background: #e3f6e8;
+  color: #1e7b3a;
+}
+
+.error {
+  background: #fdeaea;
+  color: #a12a1f;
+}
+
+.empty {
+  color: #777;
+}
+
+#spinner {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border: 4px solid #ccc;
+  border-top-color: #2c3e50;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+#spinner[hidden] {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #777;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
