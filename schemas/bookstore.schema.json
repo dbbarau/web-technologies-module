@@ -1,0 +1,183 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$id": "http://example.com/bookstore.schema.json",
+  "title": "Knygynas",
+  "description": "Knygyno JSON dokumento schema (draft-06 = draft-wright-json-schema-01)",
+
+  "type": "object",
+  "required": ["bookstore"],
+  "additionalProperties": false,
+  "properties": {
+    "bookstore": {
+      "type": "object",
+      "required": ["title", "sections"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/definitions/nonEmptyString" },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/section" }
+        }
+      }
+    }
+  },
+
+  "definitions": {
+
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+
+    "bookId": {
+      "type": "string",
+      "pattern": "^b[0-9]+$"
+    },
+
+    "sectionCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+
+    "isbn": {
+      "description": "ISBN-10 ARBA ISBN-13 (anyOf)",
+      "type": "string",
+      "anyOf": [
+        { "pattern": "^[0-9]{9}[0-9X]$" },
+        { "pattern": "^97[89][0-9]{10}$" }
+      ]
+    },
+
+    "languageCode": { "enum": ["lt", "en", "de", "fr", "ru", "pl"] },
+
+    "currency": { "enum": ["EUR", "USD", "GBP"] },
+
+    "genre": {
+      "enum": ["novel", "poem", "dystopia", "folklore", "popular science", "history"]
+    },
+
+    "year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100
+    },
+
+    "money": {
+      "type": "object",
+      "required": ["currency", "amount"],
+      "properties": {
+        "currency": { "$ref": "#/definitions/currency" },
+        "amount": { "type": "number", "minimum": 0, "maximum": 10000 }
+      }
+    },
+
+    "price": {
+      "description": "Praplėtimas: money + nebūtina nuolaida",
+      "allOf": [
+        { "$ref": "#/definitions/money" },
+        {
+          "properties": {
+            "discountPercent": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 100
+            }
+          }
+        }
+      ]
+    },
+
+    "person": {
+      "type": "object",
+      "required": ["firstName", "lastName"],
+      "properties": {
+        "firstName": { "$ref": "#/definitions/nonEmptyString" },
+        "lastName":  { "$ref": "#/definitions/nonEmptyString" },
+        "birthDate": { "$ref": "#/definitions/isoDate" },
+        "deathDate": {
+          "description": "Data arba null, jei asmuo gyvas",
+          "anyOf": [
+            { "$ref": "#/definitions/isoDate" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+
+    "author": {
+      "description": "Siaurinimas: person, kuriam birthDate privaloma",
+      "allOf": [
+        { "$ref": "#/definitions/person" },
+        { "required": ["birthDate"] }
+      ]
+    },
+
+    "publication": {
+      "type": "object",
+      "required": ["language", "title", "genre", "publicationYear", "pageCount"],
+      "properties": {
+        "id":              { "$ref": "#/definitions/bookId" },
+        "language":        { "$ref": "#/definitions/languageCode" },
+        "title":           { "$ref": "#/definitions/nonEmptyString" },
+        "genre":           { "$ref": "#/definitions/genre" },
+        "publicationYear": { "$ref": "#/definitions/year" },
+        "pageCount":       { "type": "integer", "minimum": 1, "maximum": 10000 }
+      }
+    },
+
+    "book": {
+      "description": "Praplėtimas: publication + kaina, ISBN, žymos, autorius ARBA sudarytojas",
+      "allOf": [
+        { "$ref": "#/definitions/publication" },
+        {
+          "type": "object",
+          "required": ["price", "inStock"],
+          "properties": {
+            "price":   { "$ref": "#/definitions/price" },
+            "isbn":    { "$ref": "#/definitions/isbn" },
+            "inStock": { "type": "boolean" },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true,
+              "maxItems": 10
+            },
+            "editionYears": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/year" },
+              "minItems": 1
+            },
+            "author": { "$ref": "#/definitions/author" },
+            "editor": { "$ref": "#/definitions/person" }
+          },
+          "oneOf": [
+            { "required": ["author"] },
+            { "required": ["editor"] }
+          ]
+        }
+      ]
+    },
+
+    "section": {
+      "type": "object",
+      "required": ["code", "title", "books"],
+      "additionalProperties": false,
+      "properties": {
+        "code":  { "$ref": "#/definitions/sectionCode" },
+        "title": { "$ref": "#/definitions/nonEmptyString" },
+        "books": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/definitions/book" }
+        }
+      }
+    }
+  }
+}
