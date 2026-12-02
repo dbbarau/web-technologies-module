@@ -4,7 +4,6 @@ import bookstoreRouter from './routes/bookstore.js';
 const app = express();
 const PORT = process.env.PORT || 3005;
 
-
 app.use('/api', function checkJsonHeaders(req, res, next) {
   if (!req.accepts('json')) {
     return res.status(406).json({ error: 'Only application/json responses are supported' });

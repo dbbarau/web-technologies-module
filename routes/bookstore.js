@@ -16,7 +16,6 @@ async function createBook(req, res) {
     return sendValidationError(res, validateBook);
   }
 
-  // The server assigns the id; any id in the body is ignored.
   const { id: _ignoredId, ...fields } = req.body;
   const book = { id: nextId(), ...fields };
 
@@ -47,7 +46,6 @@ async function updateBook(req, res) {
     return sendValidationError(res, validateBook);
   }
 
-  // The id always comes from the URL; any id in the body is ignored.
   const { id: _ignoredId, ...fields } = req.body;
   const book = { id: req.params.id, ...fields };
 
@@ -67,7 +65,6 @@ async function deleteBook(req, res) {
   res.status(204).end();
 }
 
-// Express 5 forwards rejected promises from async handlers to the error handler, so no try/catch is needed.
 const router = Router();
 
 router.get('/sections', getAllSections);
